@@ -1,17 +1,22 @@
 /* eslint-disable @angular-eslint/component-selector */
 import { Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'nav-button',
   template: `
-    <a [href]="href()">
+    <a [routerLink]="route()" [fragment]="fragment()">
       <ng-content />
     </a>
   `,
-  host: {
-    class: 'block w-fit border border-red-500 rounded-md p-4 m-2',
-  },
+  styles: `
+    :host {
+      @apply m-2 block w-fit rounded-md border border-red-500 p-4;
+    }
+  `,
+  imports: [RouterLink],
 })
 export class NavButtonComponent {
-  href = input('');
+  route = input('');
+  fragment = input<string | undefined>(undefined);
 }
